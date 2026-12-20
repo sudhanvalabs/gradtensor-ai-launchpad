@@ -109,7 +109,6 @@ const Capability = () => (
       title="Discuss an engagement"
       text="Tell us which teams you want to train, or what you want to assess."
       label="Discuss an engagement"
-      service="capability"
     />
   </>
 );

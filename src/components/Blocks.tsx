@@ -56,12 +56,10 @@ export const CallToAction = ({
   title,
   text,
   label,
-  service,
 }: {
   title: string;
   text: string;
   label: string;
-  service?: string;
 }) => (
   <section className="page py-10 md:py-14" aria-labelledby="cta-heading">
     <div className="cta">
@@ -69,7 +67,7 @@ export const CallToAction = ({
         {title}
       </h2>
       <p className="mt-3 max-w-2xl text-lg">{text}</p>
-      <Link to={service ? `/contact?service=${service}` : "/contact"} className="button mt-6">
+      <Link to="/contact" className="button mt-6">
         {label}
       </Link>
     </div>

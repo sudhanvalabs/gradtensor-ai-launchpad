@@ -1,7 +1,7 @@
 export const site = {
   name: "GradTensor",
   url: "https://www.gradtensor.com",
-  email: "prabhu@gradtensor.com",
+  email: "contact@gradtensor.com",
   statement:
     "GradTensor is the consulting and training division of Sudhanva Labs LLP, Bengaluru.",
   productsUrl: "https://forgeaiinfra.com",
@@ -30,8 +30,3 @@ export const nav = [
   { to: "/contact", label: "Contact" },
 ];
 
-export const services = [
-  { value: "capability", label: "Enterprise AI capability and training" },
-  { value: "evaluation", label: "Independent AI evaluation" },
-  { value: "other", label: "Something else" },
-];

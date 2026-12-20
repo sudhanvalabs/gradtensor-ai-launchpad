@@ -42,7 +42,6 @@ const Evaluation = () => {
         title="Request a quote"
         text="Tell us which AI system you want evaluated, how it will be used, and when you need the result."
         label="Request a quote"
-        service="evaluation"
       />
     </>
   );

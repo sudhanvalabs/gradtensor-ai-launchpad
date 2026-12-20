@@ -1,11 +1,11 @@
 // Local preview of the built site with the same URL rules as Vercel:
 // clean URLs (/capability serves capability.html), 404.html for unknown paths,
-// the redirects from vercel.json, and the /api/contact function.
+// and the redirects from vercel.json.
 // Usage: npm run build && npm run preview   (PORT defaults to 4173)
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -36,15 +36,6 @@ http
     const url = new URL(req.url, `http://localhost:${port}`);
     const pathname = decodeURIComponent(url.pathname);
 
-    if (pathname === "/api/contact" && req.method === "POST") {
-      const chunks = [];
-      for await (const c of req) chunks.push(c);
-      const { POST } = await import(pathToFileURL(path.join(root, "api", "contact.ts")).href);
-      const response = await POST(new Request(url, { method: "POST", body: Buffer.concat(chunks), headers: req.headers }));
-      res.writeHead(response.status, { "Content-Type": "application/json" });
-      res.end(await response.text());
-      return;
-    }
 
     const target = matchRedirect(pathname);
     if (target) {
