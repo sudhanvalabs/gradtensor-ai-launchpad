@@ -17,4 +17,8 @@ export default defineConfig(() => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  // react-helmet-async is CommonJS; bundle it into the pre-render build.
+  ssr: {
+    noExternal: ["react-helmet-async"],
+  },
 }));

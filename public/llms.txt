@@ -1,79 +1,22 @@
 # GradTensor
 
-> An applied AI specialist firm: training, consulting, and our own product.
+> GradTensor is the consulting and training division of Sudhanva Labs LLP, Bengaluru. We help organisations find out whether their AI systems are fit for production, and build the capability to adopt, evaluate and govern AI themselves.
 
-GradTensor is an applied AI specialist firm. We train your people, decide with you where AI belongs using our own method, the Judgment Line, and build the systems on our own product, Forge. We work with owner-led and mid-size businesses across industries, wherever there is real operational complexity and little in-house AI, and with colleges and training providers. Based in India, founded as a venture of Sudhanva Labs LLP.
+## Services
 
-## What we do
+- [Enterprise AI capability and training](https://www.gradtensor.com/capability): leadership AI programmes, capability assessments and enablement programmes, based on the GradTensor Enterprise AI Capability Framework.
+- [Independent AI evaluation](https://www.gradtensor.com/evaluation): Vendor Readiness Check, Full System Validation and Ongoing Release Testing. Evaluations are independent technical evidence, not a certification or a regulatory approval.
 
-Three ways to work with us. Most engagements use more than one.
+## Documents
 
-### 01 AI training (service)
-- Hands-on programmes taught on your own workflows, so people leave able to do the work differently
-- Corporates: role-based upskilling for teams and leadership, with a usage policy people can follow
-- Colleges: job-ready AI skills for students and faculty
-- Industry verticals: programmes shaped to the way your sector actually works
+- [Enterprise AI Capability Framework v1.1 (PDF)](https://www.gradtensor.com/downloads/GradTensor-Enterprise-AI-Capability-Framework-v1.1.pdf)
+- [Independent AI Evaluation Services, detailed version v1.0 (PDF)](https://www.gradtensor.com/downloads/GradTensor-Evaluation-Services-v1.0.pdf)
 
-### 02 AI consulting (service)
-- Assess: map your operations and draw the Judgment Line, workflow by workflow, between what AI should run, what it should assist, and what stays with your people
-- Build: assistants, trackers, and automations that run on your real work, with a human on the decisions that matter
-- Govern: review what the systems did, tune the thresholds, handle the exceptions, and redraw the line as your business changes
+## Insights
 
-### 03 Forge (product)
-- Our own product, and where our engagements get built
-- A private workspace for confidential work: bring your documents, your data, and the programs you run on them, work with all of it using frontier AI, and keep control of what leaves
-- Product site: https://www.forgeprivate.com
+- [Who checks the AI? The state of independent AI system evaluation](https://www.gradtensor.com/insights/who-checks-the-ai) (20 December 2026)
 
-## The Judgment Line (our method)
+## Contact
 
-Where AI goes. The line, drawn workflow by workflow, between what AI carries and what stays with your people. Final quality sign-off, contractual and pricing commitments, safety-critical and compliance decisions, and final verification never cross it. Drawn before anything is built, and redrawn as the business changes.
-
-## Defensible AI (our standard)
-
-What AI has to prove once it is there. Three properties, in this order:
-
-- Reliable: dependable, reproducible answers you can stand behind
-- Accountable: answers can be traced, evaluated, and explained, so you know who is answerable for them
-- Confidential: sensitive information stays within the boundaries it is permitted to exist in
-
-## Forge, in detail
-
-One workspace, three ways in. What changes is who brings what. What does not change is the promise: your documents and your data stay yours, nothing you send trains a model, access is controlled, and what happens is recorded.
-
-### Teams in companies (corporates and SMEs)
-- You bring your documents and data
-- The work that most needs AI is the work you can least afford to paste into a public tool: contracts, reports, customer information, the spreadsheets the business runs on
-- Your people get the productivity they are already looking for elsewhere, and your material stays somewhere you can point to
-
-### Consultants and service providers (research, risk and analytics)
-- You bring your model. Your client brings the data.
-- Deliver a proprietary model to clients as a service instead of licensing it away. They upload their own data, run it, and get the analysis back.
-- They never see the code. It runs in a sealed environment with no way out.
-
-### Training and AI labs (corporate L&D, universities and training providers)
-- You bring the exercise. Learners bring real work.
-- Run AI training on material that matters instead of invented examples. Each learner gets a private workspace; course materials go in a shared one.
-- Because nothing leaves the organisation, exercises can use the company's own documents and data.
-
-### Accuracy notes
-- Forge is hosted software. It is not self-hosted or deployed on a customer's own servers, and it does not claim in-country data residency.
-- Answers can be traced back to the material they came from. A question asked with no documents attached has no source, so this is never "every answer is traced".
-- Any organisation can use Forge on its own; in a GradTensor engagement we deploy and govern it for you, end to end, on your real work
-
-## Founder
-
-### Prabhu Eshwarla
-- 20 years delivering enterprise technology to large global corporations, plus 10 years in startups
-- Author of books on high-performance web backends and systems programming with international publishers
-- LinkedIn: https://www.linkedin.com/in/peshwarla
-
-## Get in touch
-
-- Free 30-minute consultation: https://calendly.com/gradtensor/30-min-consultation
-
-## Links
-
-- Website: https://gradtensor.com
-- About: https://gradtensor.com/about
-- Contact: https://gradtensor.com/contact
-- Email: partnerships@gradtensor.com
+- Email: prabhu@gradtensor.com
+- [Enquiry form](https://www.gradtensor.com/contact)

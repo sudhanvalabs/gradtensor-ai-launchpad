@@ -1,10 +1,92 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
-    { "source": "/courses", "destination": "/framework", "permanent": true },
-    { "source": "/courses/:slug*", "destination": "/framework", "permanent": true },
-    { "source": "/teen-ai-builders", "destination": "/framework", "permanent": true }
+    {
+      "source": "/framework",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/for-students",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/for-faculty",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/for-institutions",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/courses",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/courses/:slug*",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/teen-ai-builders",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/for-engineers",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/for-professionals",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/for-leaders",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/schedule",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-engineering",
+      "destination": "/capability",
+      "statusCode": 301
+    },
+    {
+      "source": "/manifesto",
+      "destination": "/insights",
+      "statusCode": 301
+    },
+    {
+      "source": "/trainers",
+      "destination": "/about",
+      "statusCode": 301
+    }
   ],
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }

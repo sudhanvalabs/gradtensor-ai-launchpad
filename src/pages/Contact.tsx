@@ -1,374 +1,175 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, Mail, MessageCircle, CalendarClock } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import SiteFooter from "@/components/SiteFooter";
-import SEO from "@/components/SEO";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import { siteConfig, whatsappLink } from "@/data/siteConfig";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useSearchParams } from "react-router-dom";
+import Seo from "@/components/Seo";
+import { PageHeader } from "@/components/Blocks";
+import { services, site } from "@/lib/site";
 
-const FORM_RECIPIENT = siteConfig.email;
-const CONTACT_NUMBER = "+91 98452 03997";
+type Field = "name" | "organisation" | "email" | "service" | "message";
+type Errors = Partial<Record<Field, string>>;
+type Status = "idle" | "sending" | "sent" | "failed";
 
-const contactLd = {
-  "@context": "https://schema.org",
-  "@type": "ContactPage",
-  name: "Contact GradTensor",
-  url: "https://gradtensor.com/contact",
-  publisher: {
-    "@type": "Organization",
-    name: "GradTensor",
-    email: siteConfig.email,
-    telephone: CONTACT_NUMBER,
-  },
-};
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-type FormStatus = "idle" | "success";
+function validate(data: Record<Field, string>): Errors {
+  const errors: Errors = {};
+  if (!data.name) errors.name = "Enter your name.";
+  if (!data.organisation) errors.organisation = "Enter your organisation.";
+  if (!data.email) errors.email = "Enter your email address.";
+  else if (!EMAIL_PATTERN.test(data.email)) errors.email = "Enter an email address in the format name@example.com.";
+  if (!data.service) errors.service = "Choose a service.";
+  if (!data.message) errors.message = "Enter a message.";
+  return errors;
+}
 
 const Contact = () => {
-  const [status, setStatus] = useState<FormStatus>("idle");
+  const [params] = useSearchParams();
+  const [service, setService] = useState("");
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<Status>("idle");
+  const statusRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  // Preselect the service from ?service=, after hydration so server and client markup match.
+  useEffect(() => {
+    const wanted = params.get("service");
+    if (wanted && services.some((s) => s.value === wanted)) setService(wanted);
+  }, [params]);
+
+  useEffect(() => {
+    if (status === "sent" || status === "failed") statusRef.current?.focus();
+  }, [status]);
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const organisation = String(data.get("organisation") || "").trim();
-    const interest = String(data.get("interest") || "");
-    const message = String(data.get("message") || "").trim();
+    const fd = new FormData(form);
+    const data = {
+      name: String(fd.get("name") ?? "").trim(),
+      organisation: String(fd.get("organisation") ?? "").trim(),
+      email: String(fd.get("email") ?? "").trim(),
+      service: String(fd.get("service") ?? ""),
+      message: String(fd.get("message") ?? "").trim(),
+    };
+    const found = validate(data);
+    setErrors(found);
+    const first = Object.keys(found)[0];
+    if (first) {
+      (form.elements.namedItem(first) as HTMLElement | null)?.focus();
+      return;
+    }
 
-    const subject = `Enquiry: ${name}${interest ? ` (${interest})` : ""}`;
-    const bodyLines = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      organisation ? `Company: ${organisation}` : null,
-      `Interest: ${interest}`,
-      "",
-      "Message:",
-      message,
-    ].filter(Boolean) as string[];
-
-    const mailto = `mailto:${FORM_RECIPIENT}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-
-    window.location.href = mailto;
-    setStatus("success");
-    form.reset();
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, website: String(fd.get("website") ?? "") }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus("sent");
+      form.reset();
+      setService("");
+    } catch {
+      setStatus("failed");
+    }
   };
 
+  const describedBy = (f: Field) => (errors[f] ? `${f}-error` : undefined);
+  const fieldError = (f: Field) =>
+    errors[f] ? (
+      <p id={`${f}-error`} className="field-error">
+        {errors[f]}
+      </p>
+    ) : null;
+
   return (
-    <div className="min-h-screen bg-background">
-      <SEO
+    <>
+      <Seo
         title="Contact"
-        description="Book a free 30-minute consultation with GradTensor, a specialist AI consultancy. We decide where AI belongs, build the systems, and keep them governed."
+        description="Send GradTensor an enquiry about enterprise AI capability and training, or independent AI evaluation."
         path="/contact"
-        jsonLd={contactLd}
       />
-      <Navbar />
 
-      <div className="pt-24 md:pt-28">
-        <div className="section-container">
-          {/* Breadcrumb */}
-          <p className="mb-8 font-mono text-xs tracking-[0.18em] uppercase text-muted-foreground">
-            <Link to="/" className="transition-colors hover:text-foreground">
-              GradTensor
-            </Link>
-            <span className="mx-2">/</span>
-            <strong className="font-semibold text-foreground">Contact</strong>
-          </p>
+      <PageHeader title="Contact">
+        <p>
+          Write to us about an evaluation or a training engagement. Use the form, or email {site.email}.
+        </p>
+      </PageHeader>
 
-          {/* Header */}
-          <header className="border-t-[6px] border-primary pt-8 pb-12">
-            <p className="mb-4 font-mono text-xs tracking-[0.2em] uppercase text-primary">
-              Get in touch
-            </p>
-            <h1 className="mb-6 max-w-3xl font-display text-4xl italic font-medium leading-tight tracking-tight sm:text-5xl md:text-6xl">
-              See what AI can do in your operation.
-            </h1>
-            <p className="max-w-2xl text-lg leading-relaxed text-foreground/85 sm:text-xl">
-              Book a free 30-minute consultation to talk through where AI fits in
-              your operation. Tell us a little about your business and we will take
-              it from there.
-            </p>
-          </header>
+      <div className="page pb-6">
+        <div ref={statusRef} tabIndex={-1} aria-live="polite" className="max-w-2xl outline-none">
+          {status === "sent" && <p className="notice notice-success">Thank you. Your enquiry has been sent.</p>}
+          {status === "failed" && (
+            <p className="notice notice-error">Your enquiry could not be sent. Please email {site.email}.</p>
+          )}
         </div>
+
+        <form ref={formRef} noValidate onSubmit={onSubmit} className="mt-4 max-w-2xl space-y-6" aria-label="Enquiry">
+          <div>
+            <label htmlFor="name" className="label">
+              Name
+            </label>
+            <input id="name" name="name" type="text" autoComplete="name" required className="input"
+              aria-invalid={!!errors.name} aria-describedby={describedBy("name")} />
+            {fieldError("name")}
+          </div>
+
+          <div>
+            <label htmlFor="organisation" className="label">
+              Organisation
+            </label>
+            <input id="organisation" name="organisation" type="text" autoComplete="organization" required
+              className="input" aria-invalid={!!errors.organisation} aria-describedby={describedBy("organisation")} />
+            {fieldError("organisation")}
+          </div>
+
+          <div>
+            <label htmlFor="email" className="label">
+              Email
+            </label>
+            <input id="email" name="email" type="email" autoComplete="email" required className="input"
+              aria-invalid={!!errors.email} aria-describedby={describedBy("email")} />
+            {fieldError("email")}
+          </div>
+
+          <div>
+            <label htmlFor="service" className="label">
+              Which service
+            </label>
+            <select id="service" name="service" required className="input" value={service}
+              onChange={(e) => setService(e.target.value)}
+              aria-invalid={!!errors.service} aria-describedby={describedBy("service")}>
+              <option value="">Choose a service</option>
+              {services.map((s) => (
+                <option key={s.value} value={s.value}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+            {fieldError("service")}
+          </div>
+
+          <div>
+            <label htmlFor="message" className="label">
+              Message
+            </label>
+            <textarea id="message" name="message" rows={7} required maxLength={5000} className="input"
+              aria-invalid={!!errors.message} aria-describedby={describedBy("message")} />
+            {fieldError("message")}
+          </div>
+
+          {/* Spam trap: hidden from people and assistive technology, often filled in by bots. */}
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="website">Website</label>
+            <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
+
+          <button type="submit" className="button" disabled={status === "sending"}>
+            {status === "sending" ? "Sending" : "Send enquiry"}
+          </button>
+        </form>
       </div>
-
-      {/* Direct contact channels */}
-      <section className="pb-16">
-        <div className="section-container">
-          <div className="grid gap-6 md:grid-cols-3">
-            {/* WhatsApp card */}
-            <div className="group relative flex flex-col gap-3 overflow-hidden border border-foreground/80 bg-card p-6 pt-7">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 right-0 top-0 h-[6px] bg-primary"
-              />
-              <div className="mt-3 flex items-center gap-2">
-                <MessageCircle size={16} className="text-muted-foreground" />
-                <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground">
-                  Fastest reply
-                </p>
-              </div>
-              <h3 className="font-display text-2xl italic font-medium leading-tight">
-                WhatsApp us
-              </h3>
-              <div className="space-y-1 font-mono text-sm leading-relaxed text-foreground/90">
-                <div>{CONTACT_NUMBER}</div>
-                <p className="font-display text-sm leading-relaxed text-muted-foreground">
-                  Quickest way to reach us about a consultation or a question.
-                </p>
-              </div>
-              <WhatsAppButton
-                href={whatsappLink("consultation")}
-                className="mt-auto inline-flex items-center justify-center gap-2 rounded-lg border border-foreground bg-foreground px-5 py-2.5 font-display text-sm font-medium tracking-wider text-background transition-all hover:bg-foreground/90"
-              >
-                Open WhatsApp
-                <ArrowRight size={14} />
-              </WhatsAppButton>
-            </div>
-
-            {/* Email card */}
-            <div className="group relative flex flex-col gap-3 overflow-hidden border border-foreground/80 bg-card p-6 pt-7">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 right-0 top-0 h-[6px] bg-primary/60"
-              />
-              <div className="mt-3 flex items-center gap-2">
-                <Mail size={16} className="text-muted-foreground" />
-                <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground">
-                  Best for detailed enquiries
-                </p>
-              </div>
-              <h3 className="font-display text-2xl italic font-medium leading-tight">
-                Email us
-              </h3>
-              <div className="space-y-1 font-mono text-sm leading-relaxed">
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="text-foreground underline decoration-foreground/30 underline-offset-2 transition-colors hover:text-primary"
-                >
-                  {siteConfig.email}
-                </a>
-                <p className="font-display text-sm leading-relaxed text-muted-foreground">
-                  For a considered conversation about AI in your operations.
-                </p>
-              </div>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="mt-auto inline-flex items-center justify-center gap-2 rounded-lg border border-foreground bg-foreground px-5 py-2.5 font-display text-sm font-medium tracking-wider text-background transition-all hover:bg-foreground/90"
-              >
-                Open Email
-                <ArrowRight size={14} />
-              </a>
-            </div>
-
-            {/* Consultation card */}
-            <div className="group relative flex flex-col gap-3 overflow-hidden border border-foreground/80 bg-card p-6 pt-7">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 right-0 top-0 h-[6px] bg-primary/30"
-              />
-              <div className="mt-3 flex items-center gap-2">
-                <CalendarClock size={16} className="text-muted-foreground" />
-                <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground">
-                  Free, no obligation
-                </p>
-              </div>
-              <h3 className="font-display text-2xl italic font-medium leading-tight">
-                Book a consultation
-              </h3>
-              <p className="font-display text-sm leading-relaxed text-muted-foreground">
-                A free 30-minute consultation to talk through where AI fits in your
-                operation - and where it should stay out.
-              </p>
-              <a
-                href={siteConfig.calendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto inline-flex items-center justify-center gap-2 rounded-lg border border-foreground bg-transparent px-5 py-2.5 font-display text-sm font-medium tracking-wider text-foreground transition-all hover:bg-foreground hover:text-background"
-              >
-                Pick a time
-                <ArrowRight size={14} />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* What helps us help you */}
-      <section className="border-t border-border py-16 md:py-20">
-        <div className="section-container">
-          <div className="mx-auto max-w-2xl">
-            <p className="mb-3 font-mono text-xs tracking-[0.2em] uppercase text-muted-foreground">
-              What helps us help you
-            </p>
-            <h2 className="mb-6 font-display text-2xl italic font-medium tracking-tight sm:text-3xl">
-              A few details speed things up.
-            </h2>
-            <p className="text-base leading-relaxed text-foreground/85 sm:text-lg">
-              When you reach out, it helps to know what your business makes or does,
-              the kind of work you are hoping to lighten - document work,
-              record-keeping, or ongoing monitoring - and the timeframe you are
-              working with. If you already have a problem in mind, name it. If not,
-              describe the outcome you want and we will suggest where AI fits.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact form */}
-      <section className="border-t border-border py-16 md:py-20">
-        <div className="section-container">
-          <div className="mx-auto max-w-2xl">
-            <p className="mb-3 font-mono text-xs tracking-[0.2em] uppercase text-muted-foreground">
-              Or send us a message
-            </p>
-            <h2 className="mb-8 font-display text-2xl italic font-medium tracking-tight sm:text-3xl">
-              Send us a note.
-            </h2>
-
-            {status === "success" ? (
-              <div
-                role="status"
-                className="space-y-3 border-l-4 border-primary bg-card p-6"
-              >
-                <p className="font-display text-lg italic">
-                  Your email client should have opened with the message ready
-                  to send.
-                </p>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Send it from there and we will get back to you. If nothing
-                  opened, email us directly at{" "}
-                  <a
-                    href={`mailto:${FORM_RECIPIENT}`}
-                    className="text-primary underline decoration-primary/40 underline-offset-2 hover:text-primary/80"
-                  >
-                    {FORM_RECIPIENT}
-                  </a>
-                  .
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <label className="flex flex-col gap-2 text-sm">
-                    <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-muted-foreground">
-                      Your name *
-                    </span>
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      autoComplete="name"
-                      className="rounded-md border border-foreground/40 bg-background px-3 py-2.5 text-base text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
-                    />
-                  </label>
-                  <label className="flex flex-col gap-2 text-sm">
-                    <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-muted-foreground">
-                      Email *
-                    </span>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      autoComplete="email"
-                      className="rounded-md border border-foreground/40 bg-background px-3 py-2.5 text-base text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
-                    />
-                  </label>
-                </div>
-
-                <label className="flex flex-col gap-2 text-sm">
-                  <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-muted-foreground">
-                    Company
-                  </span>
-                  <input
-                    type="text"
-                    name="organisation"
-                    autoComplete="organization"
-                    className="rounded-md border border-foreground/40 bg-background px-3 py-2.5 text-base text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
-                  />
-                </label>
-
-                <label className="flex flex-col gap-2 text-sm">
-                  <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-muted-foreground">
-                    I am interested in *
-                  </span>
-                  <select
-                    name="interest"
-                    required
-                    defaultValue=""
-                    className="rounded-md border border-foreground/40 bg-background px-3 py-2.5 text-base text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
-                  >
-                    <option value="" disabled>
-                      Select one
-                    </option>
-                    <option value="A 30-min consultation">A 30-min consultation</option>
-                    <option value="Judgment Line Assessment">Judgment Line Assessment</option>
-                    <option value="Team training">Team training</option>
-                    <option value="Building AI assistants">Building AI assistants</option>
-                    <option value="Not sure yet">Not sure yet</option>
-                  </select>
-                </label>
-
-                <label className="flex flex-col gap-2 text-sm">
-                  <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-muted-foreground">
-                    Tell us more *
-                  </span>
-                  <textarea
-                    name="message"
-                    required
-                    rows={5}
-                    className="rounded-md border border-foreground/40 bg-background px-3 py-2.5 text-base text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
-                  />
-                </label>
-
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  Submitting opens your email client with this message
-                  pre-filled, addressed to {FORM_RECIPIENT}.
-                </p>
-
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-foreground bg-foreground px-6 py-3 font-display text-sm font-semibold tracking-wider text-background transition-all hover:bg-foreground/90"
-                >
-                  Open in Email
-                  <ArrowRight size={14} />
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* Office address band */}
-      <section className="border-t border-border py-16">
-        <div className="section-container">
-          <div className="mx-auto max-w-3xl">
-            <p className="mb-6 font-mono text-xs tracking-[0.2em] uppercase text-muted-foreground">
-              Where we are
-            </p>
-            <div className="grid gap-8 sm:grid-cols-2">
-              <address className="not-italic text-base leading-relaxed text-foreground">
-                <div className="font-display text-lg font-semibold">GradTensor</div>
-                <div className="text-muted-foreground">A venture of Sudhanva Labs LLP</div>
-                <div className="mt-2">Bengaluru, Karnataka</div>
-                <div>India</div>
-              </address>
-              <div className="text-base leading-relaxed text-foreground">
-                <div className="font-display text-lg font-semibold">Hours</div>
-                <div className="text-muted-foreground">Monday to Friday</div>
-                <div className="mt-2">10:00 to 18:00 IST</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <SiteFooter />
-    </div>
+    </>
   );
 };
 
