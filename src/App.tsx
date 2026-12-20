@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import Layout from "@/components/Layout";
 import Home from "@/pages/Home";
 import Capability from "@/pages/Capability";
@@ -31,6 +32,7 @@ const App = () => (
       <Route path="/contact" element={<Contact />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
+    <Analytics />
   </Layout>
 );
 
