@@ -53,6 +53,27 @@ const About = () => (
       </p>
     </PageHeader>
 
+    <Section title="Who does the work" id="who-does-the-work">
+      <div className="max-w-3xl space-y-4">
+        <p>
+          GradTensor's evaluation and training work is led by Prabhu Eshwarla, Managing Partner of Sudhanva Labs LLP.
+        </p>
+        <p>
+          Prabhu has more than 20 years in enterprise systems and a decade in startups. At HP he led large software
+          services organisations, client relationships and global remote teams, including delivery for banks and
+          government clients. He has spent four years building cryptographic and security systems, including secure key
+          management on confidential computing nodes for a European privacy-technology company. Today his work centres
+          on evaluating AI systems: building evaluation harnesses for production models and testing whether AI systems
+          are fit for the use they are put to.
+        </p>
+        <p>
+          He holds the Claude Certified Architect - Professional and Claude Certified Developer - Professional
+          certifications from Anthropic, an M.E. from BITS Pilani, and is the author of two technical books published
+          by Manning and Packt.
+        </p>
+      </div>
+    </Section>
+
     <Section title="How we work" id="how-we-work">
       <ul className="grid max-w-5xl gap-x-10 gap-y-8 md:grid-cols-2">
         {principles.map((p) => (

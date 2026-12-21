@@ -4,8 +4,8 @@
 
 ## Services
 
-- [Enterprise AI capability and training](https://www.gradtensor.com/capability): leadership AI programmes, capability assessments and enablement programmes, based on the GradTensor Enterprise AI Capability Framework.
-- [Independent AI evaluation](https://www.gradtensor.com/evaluation): Vendor Readiness Check, Full System Validation and Ongoing Release Testing. Evaluations are independent technical evidence, not a certification or a regulatory approval.
+- [AI evaluation](https://www.gradtensor.com/evaluation): independent evaluation for banks, NBFCs and AI vendors (Vendor Readiness Check, Full System Validation and Ongoing Release Testing), CERT-In audit readiness, and AI evaluation engineering inside a client's own team. The services help regulated entities meet RBI expectations for independent model validation. Evaluations run on Trialmark, GradTensor's open-source evaluation framework (https://github.com/peshwar9/trialmark). Reports are independent technical evidence, not a certification or a regulatory approval. GradTensor is not a CERT-In empanelled auditor and does not perform CERT-In audits.
+- [Enterprise AI capability and training](https://www.gradtensor.com/capability): the AI evaluation engineering for teams programme, leadership AI programmes, capability assessments and enablement programmes, based on the GradTensor Enterprise AI Capability Framework.
 
 ## Documents
 
@@ -19,4 +19,5 @@
 ## Contact
 
 - Email: contact@gradtensor.com
+- Prabhu Eshwarla, Managing Partner: prabhu@gradtensor.com
 - [Contact page](https://www.gradtensor.com/contact)

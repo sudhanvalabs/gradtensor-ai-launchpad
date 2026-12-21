@@ -192,6 +192,12 @@
   .prose-site h2 + * {
     @apply mt-4;
   }
+  .prose-site h3 {
+    @apply mt-10 text-xl sm:text-2xl;
+  }
+  .prose-site h3 + * {
+    @apply mt-3;
+  }
   .prose-site ul {
     @apply list-disc space-y-2 pl-6;
   }
@@ -203,6 +209,9 @@
   }
   .prose-site strong {
     @apply font-semibold;
+  }
+  .prose-site a {
+    @apply text-primary underline underline-offset-4 hover:decoration-2;
   }
   .prose-site .table-wrap {
     @apply -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0;

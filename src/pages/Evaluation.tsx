@@ -9,7 +9,7 @@ const Evaluation = () => {
     <>
       <Seo
         title="Independent AI evaluation"
-        description="Independent testing of AI systems before and during production, with a clear verdict backed by evidence. Testing runs inside your own environment."
+        description="Independent AI evaluation for banks, NBFCs and AI vendors: RBI model risk validation, release testing and CERT-In audit readiness, run in your environment."
         path="/evaluation"
       />
 

@@ -2,6 +2,11 @@ import Seo from "@/components/Seo";
 import { CallToAction, Download, PageHeader, Section } from "@/components/Blocks";
 import { downloads } from "@/lib/site";
 
+const flagship = {
+  title: "AI evaluation engineering for teams",
+  text: "A hands-on programme for teams that build or buy AI. Participants learn how to turn what the business wants from an AI system into measurable quality targets, build test sets and tests, set release gates, compare models on quality, cost and speed, and produce the evidence regulators and customers now ask for. Delivered on the open-source Trialmark framework, using examples from your own systems where possible.",
+};
+
 const programmes = [
   {
     title: "Leadership AI programmes",
@@ -68,6 +73,10 @@ const Capability = () => (
 
     <Section title="Programmes" id="programmes">
       <ul className="grid gap-6 lg:grid-cols-3">
+        <li className="card lg:col-span-3">
+          <h3 className="h3">{flagship.title}</h3>
+          <p className="mt-3 max-w-4xl">{flagship.text}</p>
+        </li>
         {programmes.map((p) => (
           <li key={p.title} className="card">
             <h3 className="h3">{p.title}</h3>

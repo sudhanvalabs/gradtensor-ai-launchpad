@@ -23,8 +23,8 @@ export const downloads = {
 };
 
 export const nav = [
-  { to: "/capability", label: "Capability and training" },
   { to: "/evaluation", label: "Evaluation" },
+  { to: "/capability", label: "Capability and training" },
   { to: "/insights", label: "Insights" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },

@@ -21,16 +21,16 @@ const organizationLd = {
 
 const paths = [
   {
+    title: "AI evaluation",
+    text: "We test whether AI systems actually work, and give you a verdict backed by evidence. We work independently for banks, NBFCs and AI vendors, or inside your own team to build the tests and release gates your AI needs.",
+    to: "/evaluation",
+    link: "Evaluation services",
+  },
+  {
     title: "Enterprise AI capability and training",
     text: "We help your organisation build the capability to adopt, evaluate and govern AI. Leadership AI programmes, capability assessments and enablement programmes, based on our Enterprise AI Capability Framework.",
     to: "/capability",
     link: "Capability and training",
-  },
-  {
-    title: "Independent AI evaluation",
-    text: "We test whether an AI system actually works before it goes into production, and give you a clear verdict backed by evidence. Three services: Vendor Readiness Check, Full System Validation and Ongoing Release Testing.",
-    to: "/evaluation",
-    link: "Evaluation services",
   },
 ];
 

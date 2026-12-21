@@ -20,6 +20,12 @@ const Contact = () => (
         <dd className="mt-1 text-2xl sm:text-3xl" style={{ fontFamily: "var(--font-display)" }}>
           {site.email}
         </dd>
+        <dt className="mt-6 text-sm text-muted-foreground">Prabhu Eshwarla, Managing Partner</dt>
+        <dd className="mt-1 text-xl sm:text-2xl" style={{ fontFamily: "var(--font-display)" }}>
+          <a href="mailto:prabhu@gradtensor.com" className="link">
+            prabhu@gradtensor.com
+          </a>
+        </dd>
       </dl>
       <p className="mt-8 max-w-2xl">
         Tell us which service you are interested in, your organisation, and what you want to achieve. For an
