@@ -3,7 +3,7 @@ title: "Independent AI Evaluation Services"
 version: "1.0"
 date: 2026-12-21
 source: "GradTensor Independent AI Evaluation Services v1.0.pdf, one-pager (pages 1 to 3)"
-note: "The detailed version (pages 4 to 9 of the source) is published as public/downloads/GradTensor-Evaluation-Services-v1.0.pdf. The one-pager's Contact block and footer line are replaced by the site's call to action and footer. On 21 December 2026 the page gained the regulatory context, a Helps you meet column, CERT-In audit readiness, AI evaluation engineering, the Trialmark name and a sixth independence commitment. The downloadable PDF was not changed and does not yet include them."
+note: "The detailed version is the source document's Detailed version tab, exported as public/downloads/GradTensor-Evaluation-Services-v1.1.pdf. The one-pager's Contact block and footer line are replaced by the site's call to action and footer. On 21 December 2026 the page gained the regulatory context, a Helps you meet column, CERT-In audit readiness, AI evaluation engineering, the Trialmark name and a sixth independence commitment. The detailed version 1.1 PDF, exported on 21 December 2026, includes them; the one-pager tab of the source document does not yet."
 ---
 
 We test whether an AI system actually works before it goes into production, and give you a clear verdict backed by evidence.

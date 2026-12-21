@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/downloads/GradTensor-Evaluation-Services-v1.0.pdf",
+      "destination": "/downloads/GradTensor-Evaluation-Services-v1.1.pdf",
+      "statusCode": 301
+    },
+    {
       "source": "/framework",
       "destination": "/capability",
       "statusCode": 301
