@@ -14,6 +14,7 @@
 
 ## Insights
 
+- [Your company has an AI policy. Can you prove that your AI is safe to use?](https://www.gradtensor.com/insights/can-you-prove-your-ai-is-safe) (23 December 2026)
 - [Who checks the AI? The state of independent AI system evaluation](https://www.gradtensor.com/insights/who-checks-the-ai) (20 December 2026)
 
 ## Contact

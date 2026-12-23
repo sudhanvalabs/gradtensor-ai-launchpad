@@ -1,5 +1,6 @@
 import { marked } from "marked";
-import articleSource from "../../content/insights/who-checks-the-ai-v1.2.md?raw";
+import whoChecksSource from "../../content/insights/who-checks-the-ai-v1.2.md?raw";
+import proveSafeSource from "../../content/insights/can-you-prove-your-ai-is-safe.md?raw";
 import evaluationSource from "../../content/evaluation-services-v1.0.md?raw";
 
 export interface Frontmatter {
@@ -40,11 +41,14 @@ function render(body: string): string {
 export interface Article {
   slug: string;
   title: string;
-  version: string;
+  /** Shown only when the article is versioned. */
+  version?: string;
   date: string;
   author: string;
+  subtitle?: string;
   description: string;
   excerpt: string;
+  image?: { src: string; width: number; height: number; alt: string };
   html: string;
 }
 
@@ -53,17 +57,21 @@ function toArticle(source: string): Article {
   return {
     slug: meta.slug,
     title: meta.title,
-    version: meta.version,
+    version: meta.version || undefined,
     date: meta.date,
     author: meta.author,
+    subtitle: meta.subtitle || undefined,
     description: meta.description,
     excerpt: meta.excerpt,
+    image: meta.image
+      ? { src: meta.image, width: Number(meta.imageWidth), height: Number(meta.imageHeight), alt: meta.imageAlt }
+      : undefined,
     html: render(body),
   };
 }
 
 /** All published articles, newest first. */
-export const articles: Article[] = [toArticle(articleSource)].sort((a, b) =>
+export const articles: Article[] = [toArticle(whoChecksSource), toArticle(proveSafeSource)].sort((a, b) =>
   b.date.localeCompare(a.date),
 );
 

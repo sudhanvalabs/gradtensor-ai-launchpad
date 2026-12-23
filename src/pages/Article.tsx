@@ -17,11 +17,11 @@ const Article = () => {
     headline: article.title,
     description: article.description,
     datePublished: article.date,
-    version: article.version,
+    ...(article.version ? { version: article.version } : {}),
     author: { "@type": "Person", name: article.author },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
     mainEntityOfPage: `${site.url}${path}`,
-    image: `${site.url}${site.ogImage}`,
+    image: `${site.url}${article.image?.src ?? site.ogImage}`,
   };
 
   return (
@@ -33,6 +33,7 @@ const Article = () => {
         type="article"
         article={{ publishedTime: article.date, author: article.author }}
         jsonLd={[articleLd]}
+        image={article.image}
       />
 
       <article className="page pt-10 md:pt-14">
@@ -43,11 +44,21 @@ const Article = () => {
         </nav>
         <header className="mt-6 max-w-3xl">
           <h1 className="h1">{article.title}</h1>
+          {article.subtitle && <p className="lead mt-5">{article.subtitle}</p>}
           <p className="mt-5 text-muted-foreground">
-            {article.author} · <time dateTime={article.date}>{formatDate(article.date)}</time> · Version{" "}
-            {article.version}
+            {article.author} · <time dateTime={article.date}>{formatDate(article.date)}</time>
+            {article.version && <> · Version {article.version}</>}
           </p>
         </header>
+        {article.image && (
+          <img
+            src={article.image.src}
+            width={article.image.width}
+            height={article.image.height}
+            alt={article.image.alt}
+            className="mt-10 h-auto w-full max-w-4xl rounded-md border border-border"
+          />
+        )}
         <div className="prose-site mt-10" dangerouslySetInnerHTML={{ __html: article.html }} />
       </article>
 

@@ -1,10 +1,10 @@
 import Seo from "@/components/Seo";
 import { CallToAction, Download, PageHeader, Section, TextLink } from "@/components/Blocks";
-import { articles, evaluationHtml } from "@/lib/content";
+import { evaluationHtml, getArticle } from "@/lib/content";
 import { downloads } from "@/lib/site";
 
 const Evaluation = () => {
-  const article = articles[0];
+  const article = getArticle("who-checks-the-ai")!;
   return (
     <>
       <Seo

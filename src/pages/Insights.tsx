@@ -20,6 +20,18 @@ const Insights = () => (
         {articles.map((a) => (
           <li key={a.slug} className="py-8">
             <article>
+              {a.image && (
+                <Link to={`/insights/${a.slug}`} tabIndex={-1} aria-hidden="true" className="mb-5 block">
+                  <img
+                    src={a.image.src}
+                    width={a.image.width}
+                    height={a.image.height}
+                    alt=""
+                    loading="lazy"
+                    className="h-auto w-full rounded-md border border-border"
+                  />
+                </Link>
+              )}
               <h2 className="h3">
                 <Link to={`/insights/${a.slug}`} className="link-quiet">
                   {a.title}

@@ -5,6 +5,7 @@ export const routes = [
   "/evaluation",
   "/insights",
   "/insights/who-checks-the-ai",
+  "/insights/can-you-prove-your-ai-is-safe",
   "/about",
   "/contact",
 ];

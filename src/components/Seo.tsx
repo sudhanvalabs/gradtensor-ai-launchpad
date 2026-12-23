@@ -9,12 +9,21 @@ interface SeoProps {
   type?: "website" | "article";
   article?: { publishedTime: string; author: string };
   jsonLd?: Record<string, unknown>[];
+  /** Social preview image. Defaults to the site image. */
+  image?: { src: string; width: number; height: number; alt: string };
 }
 
-const Seo = ({ title, description, path, type = "website", article, jsonLd = [] }: SeoProps) => {
+const DEFAULT_IMAGE = {
+  src: site.ogImage,
+  width: 1200,
+  height: 630,
+  alt: "GradTensor: independent AI evaluation and enterprise AI capability",
+};
+
+const Seo = ({ title, description, path, type = "website", article, jsonLd = [], image: img = DEFAULT_IMAGE }: SeoProps) => {
   const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Independent AI evaluation and enterprise AI capability`;
   const url = `${site.url}${path}`;
-  const image = `${site.url}${site.ogImage}`;
+  const image = `${site.url}${img.src}`;
 
   return (
     <Helmet>
@@ -28,9 +37,9 @@ const Seo = ({ title, description, path, type = "website", article, jsonLd = [] 
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="GradTensor: independent AI evaluation and enterprise AI capability" />
+      <meta property="og:image:width" content={String(img.width)} />
+      <meta property="og:image:height" content={String(img.height)} />
+      <meta property="og:image:alt" content={img.alt} />
       <meta property="og:locale" content="en_GB" />
       {article && <meta property="article:published_time" content={article.publishedTime} />}
       {article && <meta property="article:author" content={article.author} />}
@@ -39,6 +48,7 @@ const Seo = ({ title, description, path, type = "website", article, jsonLd = [] 
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
+      <meta name="twitter:image:alt" content={img.alt} />
 
       {jsonLd.map((ld, i) => (
         <script key={i} type="application/ld+json">
