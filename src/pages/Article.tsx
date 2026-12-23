@@ -21,7 +21,7 @@ const Article = () => {
     author: { "@type": "Person", name: article.author },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
     mainEntityOfPage: `${site.url}${path}`,
-    image: `${site.url}${article.image?.src ?? site.ogImage}`,
+    image: `${site.url}${article.image.src}`,
   };
 
   return (
@@ -50,15 +50,6 @@ const Article = () => {
             {article.version && <> · Version {article.version}</>}
           </p>
         </header>
-        {article.image && (
-          <img
-            src={article.image.src}
-            width={article.image.width}
-            height={article.image.height}
-            alt={article.image.alt}
-            className="mt-10 h-auto w-full max-w-4xl rounded-md border border-border"
-          />
-        )}
         <div className="prose-site mt-10" dangerouslySetInnerHTML={{ __html: article.html }} />
       </article>
 

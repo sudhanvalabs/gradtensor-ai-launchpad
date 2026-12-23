@@ -14,7 +14,7 @@ Website of GradTensor, the consulting and training division of Sudhanva Labs LLP
 - `content/evaluation-services-v1.0.md` text of the /evaluation page
 - `public/downloads/` downloadable PDFs, versioned in file name and inside the document
 
-To add an article: add a Markdown file, import it in `src/lib/content.ts`, add its URL to `src/routes.ts` and `public/sitemap.xml`.
+To add an article: add a Markdown file, import it in `src/lib/content.ts`, add its URL to `src/routes.ts` and `public/sitemap.xml`, then run `npm run og` to make its text-only preview card in `public/og/insights/` (needs Google Chrome). Articles have no photos on the site.
 
 ## Development
 

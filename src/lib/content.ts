@@ -48,7 +48,8 @@ export interface Article {
   subtitle?: string;
   description: string;
   excerpt: string;
-  image?: { src: string; width: number; height: number; alt: string };
+  /** Text-only social preview card for link sharing, made by scripts/generate-og.mjs. Not shown on the page. */
+  image: { src: string; width: number; height: number; alt: string };
   html: string;
 }
 
@@ -63,9 +64,7 @@ function toArticle(source: string): Article {
     subtitle: meta.subtitle || undefined,
     description: meta.description,
     excerpt: meta.excerpt,
-    image: meta.image
-      ? { src: meta.image, width: Number(meta.imageWidth), height: Number(meta.imageHeight), alt: meta.imageAlt }
-      : undefined,
+    image: { src: `/og/insights/${meta.slug}.png`, width: 1200, height: 630, alt: meta.title },
     html: render(body),
   };
 }

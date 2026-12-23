@@ -6,10 +6,6 @@ author: Prabhu Eshwarla
 subtitle: "What leaders should ask before approving an AI system, using the NIST framework as a guide"
 description: "What leaders should ask before approving an AI system, using the NIST AI Risk Management Framework as a guide: Govern, Map, Measure and Manage."
 excerpt: "What leaders should ask before approving an AI system, using the NIST framework as a guide."
-image: /insights/GradTensor-AI-Safety-Cover-v1.1.png
-imageWidth: 1920
-imageHeight: 1080
-imageAlt: "Cover image with the title Can you prove that your AI is safe to use? beside an inspection tag. The tag reads Equipment: AI assistant, with blank lines for Tested by, Result, Approved by and Next test."
 ---
 
 Imagine a manufacturing company that has given its engineers an AI assistant. Instead of searching through manuals and standard operating procedures, an engineer can simply ask a question about a machine and get an answer in seconds. The pilot has gone well, the engineers like using it, and the management team is ready to roll it out across the plant.
