@@ -16,9 +16,9 @@ export const downloads = {
     meta: "PDF, 14 pages, 222 KB",
   },
   evaluation: {
-    href: "/downloads/GradTensor-Evaluation-Services-v1.1.pdf",
-    label: "Independent AI Evaluation Services, detailed version 1.1",
-    meta: "PDF, 8 pages, 45 KB",
+    href: "/downloads/GradTensor-Evaluation-Services-v1.2.pdf",
+    label: "Independent AI Evaluation Services, detailed version 1.2",
+    meta: "PDF, 9 pages, 53 KB",
   },
 };
 

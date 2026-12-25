@@ -10,7 +10,7 @@
 ## Documents
 
 - [Enterprise AI Capability Framework v1.1 (PDF)](https://www.gradtensor.com/downloads/GradTensor-Enterprise-AI-Capability-Framework-v1.1.pdf)
-- [Independent AI Evaluation Services, detailed version v1.1 (PDF)](https://www.gradtensor.com/downloads/GradTensor-Evaluation-Services-v1.1.pdf)
+- [Independent AI Evaluation Services, detailed version v1.2 (PDF)](https://www.gradtensor.com/downloads/GradTensor-Evaluation-Services-v1.2.pdf)
 
 ## Insights
 
