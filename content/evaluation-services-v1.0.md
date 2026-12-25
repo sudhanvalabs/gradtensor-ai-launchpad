@@ -3,7 +3,7 @@ title: "Independent AI Evaluation Services"
 version: "1.0"
 date: 2026-12-21
 source: "GradTensor Independent AI Evaluation Services v1.0.pdf, one-pager (pages 1 to 3)"
-note: "The detailed version is the source document's Detailed version tab, exported as public/downloads/GradTensor-Evaluation-Services-v1.1.pdf. The one-pager's Contact block and footer line are replaced by the site's call to action and footer. On 21 December 2026 the page gained the regulatory context, a Helps you meet column, CERT-In audit readiness, AI evaluation engineering, the Trialmark name and a sixth independence commitment. The detailed version 1.1 PDF, exported on 21 December 2026, includes them; the one-pager tab of the source document does not yet."
+note: "The detailed version is the source document's Detailed version tab, exported as public/downloads/GradTensor-Evaluation-Services-v1.1.pdf. The one-pager's Contact block and footer line are replaced by the site's call to action and footer. On 21 December 2026 the page gained the regulatory context, a Helps you meet column, CERT-In audit readiness, AI evaluation engineering, the Trialmark name and a sixth independence commitment. The detailed version 1.1 PDF, exported on 21 December 2026, includes them; the one-pager tab of the source document does not yet. On 25 December 2026 the services were reordered by the stages of an AI system’s life, each led by the problem it answers, and Failure Diagnosis was added; the PDF does not yet include this."
 ---
 
 We test whether an AI system actually works before it goes into production, and give you a clear verdict backed by evidence.
@@ -27,11 +27,39 @@ Indian regulators now expect evidence, not assurances, that AI systems work.
 
 ## Our services
 
-| Service | For | What you get | Duration | Helps you meet |
-|---|---|---|---|---|
-| Vendor Readiness Check | A bank or NBFC deciding on an AI vendor, or a vendor preparing for a customer’s review | The vendor’s claims tested on fresh data, security testing against common attacks, and a verdict memo: ready, ready with conditions, or not ready | 2 to 3 weeks | RBI expectations for validating third-party models, including where model internals are not shared |
-| Full System Validation | An AI system going into production, or one already live without independent testing | Everything in the Readiness Check, plus test sets built for your use, checked grading, margins of error, and a full evaluation report | 4 to 6 weeks | RBI model risk management expectations for independent validation before or after go-live |
-| Ongoing Release Testing | Teams that update models, prompts or data often | Every new version tested against the same fixed baseline before release, drift alerts, and a quarterly summary for your risk committee | Monthly or quarterly | RBI expectations for ongoing monitoring and revalidation as models change |
+Each service answers a problem at one stage of an AI system’s life, from choosing it to keeping it working.
+
+### 1. You need to choose an AI vendor or model, but the demos cannot tell you which one will work on your data
+
+**Vendor Readiness Check.** We will test each option on your own data and the cases that matter to you, so that you can choose on evidence rather than on a demo. For a vendor preparing for a customer’s review, we will test its claims in the same way.
+
+- **What you get:** the vendor’s claims tested on fresh data, security testing against common attacks, and a verdict memo: ready, ready with conditions, or not ready
+- **Duration:** 2 to 3 weeks
+- **Helps you meet:** RBI expectations for validating third-party models, including where model internals are not shared
+
+### 2. You have built an AI system, but you are not sure it is ready for production
+
+**Full System Validation.** We will test it the way your customers and attackers will use it, and we will give you a clear verdict, the failures that matter and what to fix before you launch. It also suits a system that is already live but has never been tested independently.
+
+- **What you get:** everything in the Readiness Check, plus test sets built for your use, checked grading, margins of error, and a full evaluation report
+- **Duration:** 4 to 6 weeks
+- **Helps you meet:** RBI model risk management expectations for independent validation before or after go-live
+
+### 3. Your AI system was working well, but its results have got worse and you do not know why
+
+**Failure Diagnosis.** We will find the cause, whether it is changed data, new vocabulary, poor labels or a changed model. We will then recommend the fix, and retest the system after your team has made it.
+
+- **What you get:** the cause measured and explained, a clean test set to measure against, the recommended fix, and a retest once your team has made it
+- **Duration:** quoted after a first look at the system and its data
+- **Helps you meet:** RBI expectations for revalidating a model when its performance changes
+
+### 4. If your AI system starts to slip, you will not know until your customers tell you
+
+**Ongoing Release Testing.** We will set up monitoring, and a test set that you can rerun after every change, so that you hear about problems before your customers do.
+
+- **What you get:** every new version tested against the same fixed baseline before release, drift alerts, and a quarterly summary for your risk committee
+- **Duration:** monthly or quarterly
+- **Helps you meet:** RBI expectations for ongoing monitoring and revalidation as models change
 
 ### CERT-In audit readiness
 
