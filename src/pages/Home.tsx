@@ -22,7 +22,7 @@ const organizationLd = {
 const paths = [
   {
     title: "AI evaluation",
-    text: "We test whether AI systems actually work, and give you a verdict backed by evidence. We work independently for banks, NBFCs and AI vendors, or inside your own team to build the tests and release gates your AI needs.",
+    text: "We test whether AI systems actually work, and give you a verdict backed by evidence. We work independently for organisations that build, buy or sell AI, or inside your own team to build the tests and release gates your AI needs.",
     to: "/evaluation",
     link: "Evaluation services",
   },
