@@ -6,6 +6,7 @@ export const routes = [
   "/insights",
   "/insights/who-checks-the-ai",
   "/insights/can-you-prove-your-ai-is-safe",
+  "/insights/ai-impact-spectrum",
   "/about",
   "/contact",
 ];

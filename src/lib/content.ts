@@ -1,6 +1,7 @@
 import { marked } from "marked";
 import whoChecksSource from "../../content/insights/who-checks-the-ai-v1.2.md?raw";
 import proveSafeSource from "../../content/insights/can-you-prove-your-ai-is-safe.md?raw";
+import impactSpectrumSource from "../../content/insights/ai-impact-spectrum.md?raw";
 import evaluationSource from "../../content/evaluation-services-v1.0.md?raw";
 
 export interface Frontmatter {
@@ -70,7 +71,7 @@ function toArticle(source: string): Article {
 }
 
 /** All published articles, newest first. */
-export const articles: Article[] = [toArticle(whoChecksSource), toArticle(proveSafeSource)].sort((a, b) =>
+export const articles: Article[] = [toArticle(whoChecksSource), toArticle(proveSafeSource), toArticle(impactSpectrumSource)].sort((a, b) =>
   b.date.localeCompare(a.date),
 );
 
