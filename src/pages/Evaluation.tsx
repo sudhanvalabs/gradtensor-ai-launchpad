@@ -29,6 +29,15 @@ const Evaluation = () => {
         </div>
       </Section>
 
+      <Section title="Testing an AI agent yourself" id="agent-kit">
+        <p className="max-w-3xl">
+          A recorded run of the try-it agent in our AI Agent Evaluation Kit, with every test, reply and tool call.
+        </p>
+        <p className="mt-4">
+          <TextLink to="/agent-evaluation-kit">See the recorded run</TextLink>
+        </p>
+      </Section>
+
       <Section title="Our view" id="view">
         <p className="max-w-3xl">
           Our article on where independent AI evaluation stands at the end of 2026.

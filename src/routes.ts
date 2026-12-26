@@ -3,6 +3,7 @@ export const routes = [
   "/",
   "/capability",
   "/evaluation",
+  "/agent-evaluation-kit",
   "/insights",
   "/insights/who-checks-the-ai",
   "/insights/can-you-prove-your-ai-is-safe",

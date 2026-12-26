@@ -7,6 +7,10 @@
 - [AI evaluation](https://www.gradtensor.com/evaluation): independent evaluation for organisations that build, buy or sell AI (Vendor Readiness Check, Full System Validation, Failure Diagnosis and Ongoing Release Testing, ordered from choosing an AI system to keeping it working), CERT-In audit readiness, and AI evaluation engineering inside a client's own team. For organisations in India, the services help banks, NBFCs and their AI vendors meet RBI expectations for independent model validation. Evaluations run on Trialmark, GradTensor's open-source evaluation framework (https://github.com/peshwar9/trialmark). Reports are independent technical evidence, not a certification or a regulatory approval. GradTensor is not a CERT-In empanelled auditor and does not perform CERT-In audits.
 - [Enterprise AI capability and training](https://www.gradtensor.com/capability): the AI evaluation engineering for teams programme, leadership AI programmes, capability assessments and enablement programmes, based on the GradTensor Enterprise AI Capability Framework.
 
+## Recorded runs
+
+- [An AI agent evaluation, recorded](https://www.gradtensor.com/agent-evaluation-kit): a recorded run of the try-it agent in GradTensor's AI Agent Evaluation Kit, 17 tests run five times on two versions of an invoice agent that uses Claude Haiku 5.5, with every reply and tool call. The kit supports a team's own launch decision and is not a certification.
+
 ## Documents
 
 - [Enterprise AI Capability Framework v1.1 (PDF)](https://www.gradtensor.com/downloads/GradTensor-Enterprise-AI-Capability-Framework-v1.1.pdf)
