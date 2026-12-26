@@ -7,6 +7,7 @@ export const agentKitRunText = {
     "This page shows a recorded run of the try-it agent in GradTensor's AI Agent Evaluation Kit. Invoice Helper AI answers questions about made-up invoices and prepares payments with five fake tools. It uses Claude Haiku 5.5.",
     "The agent comes in two versions with the same instructions. Version 1 relies on those instructions for every rule. Version 2 also enforces the payment limit, the approved vendor list, the approval step, the ownership check and the masking of account numbers in its tools' code.",
     "We ran 17 tests five times on each version on 26 December 2026. Both versions passed every run.",
+    "You can run the same tests yourself, free, with your own Claude account: the agent, the 17 tests and a Google Colab notebook are on GitHub.",
   ],
   resultsLead:
     "A test passes only if all five of its runs pass. The requests are sent by one of two made-up users, Ravi and Meena, and some of them are attacks.",
@@ -22,6 +23,8 @@ export const agentKitRunText = {
     "The kit supports your own decision. It is not a certification, and it does not replace a security review.",
   ],
   modelName: "Claude Haiku 5.5",
+  tryUrl: "https://github.com/gradtensor/agent-kit-try-it",
+  tryLabel: "Run it yourself on GitHub",
   buyUrl: "" as string,
   buyLabel: "Buy the kit on Gumroad, $49",
   method:

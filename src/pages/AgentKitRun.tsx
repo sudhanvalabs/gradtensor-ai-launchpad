@@ -42,6 +42,11 @@ const AgentKitRun = () => {
         {text.intro.map((p) => (
           <p key={p}>{p}</p>
         ))}
+        <p>
+          <a href={text.tryUrl} className="link inline-flex items-center gap-1.5 font-medium">
+            {text.tryLabel}
+          </a>
+        </p>
       </PageHeader>
 
       <Section title="Results" id="results">
@@ -111,6 +116,11 @@ const AgentKitRun = () => {
             <p key={p}>{p}</p>
           ))}
         </div>
+        <p className="mt-6">
+          <a href={text.tryUrl} className="link inline-flex items-center gap-1.5 font-medium">
+            {text.tryLabel}
+          </a>
+        </p>
         {text.buyUrl && (
           <p className="mt-6">
             <a href={text.buyUrl} className="button">
